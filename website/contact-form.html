@@ -1,0 +1,36 @@
+<!--
+  Paste this into your website. Change the two marked places, and style it like the rest of your site.
+  The visitor sees a thank-you page after sending.
+-->
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<!-- 1. Your own address from SETUP.md, step 2 -->
+<form action="https://leads.example.com/lead" method="post">
+  <p>
+    <label for="lead-name">Name</label><br>
+    <input id="lead-name" name="name" autocomplete="name" maxlength="100" required>
+  </p>
+  <p>
+    <label for="lead-email">Email</label><br>
+    <input id="lead-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+  </p>
+  <p>
+    <label for="lead-phone">Phone (if you would like a call)</label><br>
+    <input id="lead-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+  </p>
+  <p>
+    <label for="lead-message">How can we help?</label><br>
+    <textarea id="lead-message" name="message" rows="6" maxlength="5000" required></textarea>
+  </p>
+
+  <!-- A trap for spam programs. People can't see it, so leave it exactly like this. -->
+  <div style="position:absolute;left:-9999px" aria-hidden="true">
+    <label for="lead-website">Leave this empty</label>
+    <input id="lead-website" name="company_website" tabindex="-1" autocomplete="off">
+  </div>
+
+  <!-- 2. The site key of your Turnstile widget from SETUP.md, step 4 -->
+  <div class="cf-turnstile" data-sitekey="YOUR-TURNSTILE-SITE-KEY"></div>
+
+  <button type="submit">Send</button>
+</form>

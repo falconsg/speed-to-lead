@@ -1,0 +1,43 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "speed-to-lead",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+
+  // The Worker answers only on an address you add yourself. See SETUP.md, step 2.
+  "workers_dev": false,
+  "preview_urls": false,
+  // "routes": [{ "pattern": "leads.example.com", "custom_domain": true }],
+
+  "observability": { "enabled": true },
+
+  // Leads, messages, waiting times, outgoing email and sessions, in SQLite.
+  "durable_objects": { "bindings": [{ "name": "LEADS", "class_name": "LeadsObject" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LeadsObject"] }],
+
+  // Every minute: remind staff about late leads, and try again what did not work the first time.
+  "triggers": { "crons": ["* * * * *"] },
+
+  // Per visitor: 10 form messages and 10 sign-ins per minute.
+  "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }],
+
+  // Settings that are not secret. SETUP.md explains each one and lists the secrets.
+  "vars": {
+    // The only facts Claude may use in a draft. Write each one as a full sentence.
+    // demo/business.json has a filled-in example.
+    "BUSINESS": {
+      "name": "",
+      "phone": "",
+      "facts": []
+    },
+    "TARGET_MINUTES": "15",
+    "PUBLIC_URL": "",
+    "FROM_EMAIL": "",
+    "REPLY_TO": "",
+    "STAFF_EMAILS": "",
+    "ALERT_EMAILS": "",
+    "FORM_SENDERS": "",
+    "TIME_ZONE": "America/Chicago",
+    "CLAUDE_MODEL": "claude-opus-5-5"
+  }
+}
